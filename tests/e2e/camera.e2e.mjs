@@ -343,6 +343,8 @@ try { await robotCamera.capture("no-such-camera"); } catch (e) { console.log("MI
       );
     });
     await page.getByTestId('run-program').click();
+    // Wait for THIS run to start first; the badge still shows the previous run's "Completed" for a moment.
+    await page.getByTestId('execution-status').filter({ hasText: /Preparing|Running/ }).waitFor({ timeout: 15000 });
     await page.getByTestId('execution-status').filter({ hasText: 'Completed' }).waitFor({ timeout: 20000 });
     const log = await page.getByTestId('program-log').innerText();
     assert(/cameras = 1/.test(log), 'camera count');

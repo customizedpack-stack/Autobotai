@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Bot, Users } from 'lucide-react';
+import { Sparkles, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '../../utils/cn';
 import { Logo } from '../common/Logo';
@@ -8,7 +8,7 @@ import { NAV } from './navigation';
 
 /** Modules that do not exist yet. Shown honestly, not as links. */
 const NOT_YET: readonly { label: string; icon: ReactNode }[] = [
-  { label: 'AI Assistant', icon: <Bot size={16} aria-hidden /> },
+  { label: 'AI Assistant', icon: <Sparkles size={16} aria-hidden /> },
   { label: 'Community', icon: <Users size={16} aria-hidden /> },
 ];
 

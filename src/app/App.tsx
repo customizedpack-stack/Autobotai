@@ -15,6 +15,9 @@ const LearnPage = lazy(() => import('../features/learning/pages/LearnPage'));
 const LibraryPage = lazy(() => import('../features/learning/pages/LibraryPage'));
 const ProjectDetailPage = lazy(() => import('../features/learning/pages/ProjectDetailPage'));
 const PurposeBuilderPage = lazy(() => import('../features/learning/pages/PurposeBuilderPage'));
+const BotsPage = lazy(() => import('../features/bots/pages/BotsPage'));
+const BotDetailPage = lazy(() => import('../features/bots/pages/BotDetailPage'));
+const BotComparePage = lazy(() => import('../features/bots/pages/BotComparePage'));
 
 function PageLoading() {
   return <div className="p-8 text-xs text-muted">Loading…</div>;
@@ -37,6 +40,9 @@ const routes: RouteObject[] = [
       { path: 'library', element: page(<LibraryPage />) },
       { path: 'library/:slug', element: page(<ProjectDetailPage />) },
       { path: 'builder', element: page(<PurposeBuilderPage />) },
+      { path: 'bots', element: page(<BotsPage />) },
+      { path: 'bots/compare', element: page(<BotComparePage />) },
+      { path: 'bots/:slug', element: page(<BotDetailPage />) },
     ],
   },
   {
