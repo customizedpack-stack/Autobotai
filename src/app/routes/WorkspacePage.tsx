@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useBlocker, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Monitor, X } from 'lucide-react';
 import { Button } from '../../components/common/Button';
@@ -33,6 +33,8 @@ import { log } from '../../utils/logger';
 import { NotFoundPage } from './NotFoundPage';
 import { useLearningSession } from '../../features/learning/store/learningSession';
 import { BeginnerGuide } from '../../features/learning/components/BeginnerGuide';
+import { AddonNotice } from '../../features/bots/components/AddonNotice';
+import { findAddon } from '../../features/bots/addons';
 
 /** Slim, dismissible hint on narrow screens. It never blocks the workspace. */
 function SmallScreenBanner() {
@@ -89,7 +91,7 @@ export default function WorkspacePage() {
   const confirmOnLeave = useSettingsStore((s) => s.confirmUnsavedOnLeave);
   const compact = useMediaQuery(COMPACT_WORKSPACE_QUERY);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const tutorialParam = searchParams.get('tutorial');
   const inspectParam = searchParams.get('inspect') === '1';
   const learningActive = useLearningSession((s) => s.panelOpen && (s.inspecting || s.tutorialId !== null));
@@ -104,6 +106,7 @@ export default function WorkspacePage() {
     if (inspectParam || (reverse && !tutorialParam)) useSelectionStore.getState().clear();
   }, [projectId, tutorialParam, inspectParam]);
   useEffect(() => () => useLearningSession.getState().end(), []);
+
 
   // One blocker guards every route change: in-app links, the back arrow and
   // browser Back / Forward. Tab close and reload are covered by beforeunload.
@@ -163,6 +166,21 @@ export default function WorkspacePage() {
   }, [compact]);
 
   const ready = Boolean(project) && loadedId === projectId;
+
+  // Bots → "Add to my robot": run the add-on once the project is loaded (undoable; saved only on Save).
+  const addonParam = searchParams.get('addon');
+  const [addonResult, setAddonResult] = useState<{ ok: boolean; message: string; name: string } | null>(null);
+  const appliedAddon = useRef<string | null>(null);
+  useEffect(() => {
+    if (!addonParam || !ready || appliedAddon.current === `${projectId}:${addonParam}`) return;
+    appliedAddon.current = `${projectId}:${addonParam}`;
+    const addon = findAddon(addonParam);
+    const result = addon ? { ...addon.apply(), name: addon.name } : { ok: false, message: 'Unknown add-on.', name: addonParam };
+    setAddonResult(result);
+    const next = new URLSearchParams(searchParams);
+    next.delete('addon');
+    setSearchParams(next, { replace: true });
+  }, [addonParam, ready, projectId, searchParams, setSearchParams]);
   useWorkspaceShortcuts(ready);
   useRobotKeyboard(ready);
 
@@ -177,6 +195,7 @@ export default function WorkspacePage() {
       <WorkspaceTopBar onExit={exit} onOpenSettings={() => setSettingsOpen(true)} />
       <SmallScreenBanner />
       <BeginnerGuide />
+      {addonResult && <AddonNotice result={addonResult} onClose={() => setAddonResult(null)} />}
       <div className="relative flex min-h-0 flex-1" data-testid="workspace-main">
         <div className="contents" inert={inspecting} data-testid="left-panel-wrap">
           <LeftPanel overlay={compact} />

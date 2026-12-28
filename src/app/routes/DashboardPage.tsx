@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, FolderOpen, GraduationCap, Library, Plus, Wand2 } from 'lucide-react';
+import { ArrowRight, Bot, FolderOpen, GraduationCap, Library, Plus, Wand2 } from 'lucide-react';
 import { useShallow } from 'zustand/react/shallow';
 import { Button } from '../../components/common/Button';
 import { EmptyState } from '../../components/common/EmptyState';
@@ -17,6 +17,7 @@ import type { RobotProject } from '../../types/project';
 const ACTIONS = [
   { to: '/learn', icon: <GraduationCap size={16} aria-hidden />, title: 'Start Learning', text: 'Guided tutorials: learn, do, and check your robot step by step.', testId: 'action-learn' },
   { to: '/library', icon: <Library size={16} aria-hidden />, title: 'Explore Projects', text: 'Six robotics projects with honest support status for simulation and hardware.', testId: 'action-library' },
+  { to: '/bots', icon: <Bot size={16} aria-hidden />, title: 'Meet the Bots', text: 'Every robot type: what it does, what you can add, and its tutorials.', testId: 'action-bots' },
   { to: '/new', icon: <Plus size={16} aria-hidden />, title: 'Create a Robot', text: 'Start from a template or a blank robot in the full workspace.', testId: 'action-create' },
 ];
 
@@ -71,7 +72,7 @@ export function DashboardPage() {
         </form>
       </section>
 
-      <section className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3" aria-label="Next steps">
+      <section className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4" aria-label="Next steps">
         {ACTIONS.map((a) => (
           <Link key={a.to} to={a.to} data-testid={a.testId} className="group rounded-lg border border-line bg-panel p-3 transition-colors hover:border-[#3d4553]">
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-raised text-muted group-hover:text-ink">{a.icon}</span>

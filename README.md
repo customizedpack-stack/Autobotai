@@ -10,7 +10,8 @@ A browser-based platform where anyone can design a robot in 3D, program it and t
 2. **Project Library** has six projects (Obstacle Avoidance, Line Following, Pick & Place Arm, Delivery, Agriculture Monitoring, Security Patrol). Each one shows exactly what works in simulation and what exists for a physical build.
 3. **Start Guided Tutorial** creates a new project and opens a nine-step tutorial beside the 3D view. Every step has Learn, Do (buttons that open the real controls) and Verify ("Check my robot" checks your actual robot; manual checks are labeled). Progress is saved and resumes from the dashboard.
 4. **Explore Project** opens a finished example read-only: click parts to see what they do and how they connect, read the program line by line, and see the build order.
-5. **Robot Builder** asks what you want your robot to do and recommends the closest project, saying clearly what AutoBotAI cannot do yet.
+5. **Bots** lists every robot type. Each page shows what the robot is for, what it can and cannot do yet, what you can add (with one-click add-ons), a rotatable 3D preview, its tutorials and your robots of that type. You can also compare two bots.
+6. **Robot Builder** asks what you want your robot to do and recommends the closest project, saying clearly what AutoBotAI cannot do yet.
 
 Details: `docs/phase-11/`.
 
